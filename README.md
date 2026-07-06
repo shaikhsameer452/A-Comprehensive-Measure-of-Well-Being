@@ -10,7 +10,7 @@
 | Harishma Godey | Member | - |
 | Joshna Ala | Member | - |
 | Sai Deep Reddy Mallidi | Member | - |
-| Shaik Sameer | Member | - |
+| Shaik Sameer | Member | AP24110011452 |
 
 ---
 
