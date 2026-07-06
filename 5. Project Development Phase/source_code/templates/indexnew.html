@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HDI Predictor</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(135deg, #0a0a2e 0%, #1a1a4e 50%, #0d1b3e 100%);
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            color: white;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,100,255,0.03) 2px, rgba(0,100,255,0.03) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 20px, rgba(0,150,255,0.05) 20px, rgba(0,150,255,0.05) 22px);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .navbar {
+            background: rgba(0,0,0,0.4);
+            padding: 15px 30px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            border-bottom: 1px solid rgba(0,150,255,0.3);
+            position: relative;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+        }
+        .navbar a {
+            color: #00cfff;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            padding: 6px 18px;
+            border-radius: 20px;
+            border: 1px solid rgba(0,207,255,0.4);
+            transition: all 0.3s;
+        }
+        .navbar a:hover { background: rgba(0,207,255,0.2); }
+        .content {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 20px;
+        }
+        .title {
+            font-size: 40px;
+            font-weight: bold;
+            color: #FF0000;
+            font-family: 'Fascinate Inline', 'Comic Sans MS', cursive;
+            text-align: center;
+            text-shadow: 0 0 20px rgba(255,0,0,0.5);
+            margin-bottom: 30px;
+        }
+        .form-card {
+            background: rgba(10, 10, 50, 0.85);
+            border: 1px solid rgba(100,150,255,0.3);
+            border-radius: 20px;
+            padding: 40px 50px;
+            width: 100%;
+            max-width: 520px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 0 40px rgba(0,100,255,0.2);
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        select, .form-input {
+            width: 100%;
+            padding: 13px 18px;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(100,150,255,0.4);
+            border-radius: 30px;
+            color: #aac8ff;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s;
+        }
+        select option { background: #0d1b3e; color: white; }
+        select:focus, .form-input:focus {
+            border-color: #7c9fff;
+            background: rgba(255,255,255,0.12);
+            box-shadow: 0 0 10px rgba(100,150,255,0.3);
+        }
+        .form-input::placeholder { color: #6080aa; }
+        .logbtn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(90deg, #8b5cf6, #3b82f6);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            box-shadow: 0 0 20px rgba(139,92,246,0.4);
+            transition: all 0.3s;
+        }
+        .logbtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 25px rgba(139,92,246,0.6);
+        }
+        .bor {
+            margin-top: 18px;
+            padding: 12px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 8px;
+            border: 1px solid rgba(100,150,255,0.2);
+            min-height: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="/Prediction">Predict</a>
+        <a href="/Home">Home</a>
+    </div>
+    <div class="content">
+        <div class="title">Human Development Index</div>
+        <div class="form-card">
+            <form class="main" action="/predict" method="post">
+                <div class="form-group">
+                    <center>
+                        <select id="Country" name="Country">
+                            <option value="">Select the name of the Country</option>
+                            <option value="0">Afghanistan</option>
+                            <option value="8">Australia</option>
+                            <option value="13">Bangladesh</option>
+                            <option value="31">Canada</option>
+                            <option value="45">Denmark</option>
+                            <option value="63">Germany</option>
+                            <option value="76">India</option>
+                            <option value="86">Ireland</option>
+                            <option value="88">Israel</option>
+                            <option value="90">Japan</option>
+                            <option value="105">Korea (Republic of)</option>
+                            <option value="110">Lithuania</option>
+                            <option value="114">Luxembourg</option>
+                            <option value="118">Malaysia</option>
+                            <option value="128">Norway</option>
+                            <option value="138">Poland</option>
+                            <option value="142">Portugal</option>
+                            <option value="151">Russia</option>
+                            <option value="161">Singapore</option>
+                            <option value="165">Switzerland</option>
+                            <option value="174">Turkey</option>
+                            <option value="179">United Kingdom</option>
+                            <option value="182">United States</option>
+                        </select>
+                    </center>
+                </div>
+                <div class="form-group">
+                    <input class="form-input" type="text" name="Life expectancy" placeholder="Enter life expectancy rate (range 50-89)"><br>
+                </div>
+                <div class="form-group">
+                    <input class="form-input" type="text" name="Mean years of schooling" placeholder="Enter Mean years of schooling (range 1-15)">
+                </div>
+                <div class="form-group">
+                    <input class="form-input" type="text" name="Gross national income (GNI) per capita" placeholder="Enter GNI (range 290-1,90000)">
+                </div>
+                <div class="form-group">
+                    <input class="form-input" type="text" name="Internet users" placeholder="Enter the number of internet users"><br>
+                </div>
+                <center><input type="submit" class="logbtn" value="Predict"></center>
+                <div class="bor">
+                    <center><b><font color="white" size=5>{{showcase}}</font></b></center>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
